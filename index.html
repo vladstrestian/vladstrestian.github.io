@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fire lit in 1995</title>
+<meta name="claude:search" content="A pixel-art bonfire on a Baltic Sea beach beside an uneven pine and birch forest that grows a little every year since 1995 and celebrates each birthday with candles and fireworks, controlled from a retro 1990s desktop-style window with tabs, a trackbar and a taskbar. A slow camera tour circles it from the beach, close up, through the dune grass, the side, high above, the waterline, the water and the forest. Waves come in sets of varying strength; the real sun, seasons and changing weather set the sky. A generative living memorial or digital testimony.">
+<style>
+:root{color-scheme:light;--face:#c0c0c0;--hi:#fff;--lt:#dfdfdf;--sh:#808080;--dk:#0a0a0a;--navy:#000080}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#008080;color:#000;font:13px/1.35 Tahoma,"MS Sans Serif","Microsoft Sans Serif",Geneva,Verdana,sans-serif;overflow:hidden;-webkit-font-smoothing:none}
+.out{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi)}
+.in{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;left:0;top:0;right:0;bottom:32px;overflow:hidden;transition:filter 1.4s;cursor:pointer;background:#0b0a12}
+#stage.past{filter:sepia(.55) saturate(.7) brightness(.97) contrast(.94)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#px{image-rendering:pixelated;image-rendering:crisp-edges}
+#glow{filter:blur(9px) saturate(1.35);mix-blend-mode:screen;opacity:.9}
+.fx{position:absolute;inset:0;pointer-events:none}
+#warm{background:radial-gradient(90% 70% at 6% 0%,rgba(255,160,90,.2),transparent 60%),radial-gradient(60% 50% at 100% 100%,rgba(255,120,80,.1),transparent 70%);mix-blend-mode:screen}
+#vig{background:radial-gradient(ellipse 78% 72% at 50% 52%,transparent 52%,rgba(8,5,12,.62) 100%)}
+#grain{inset:-40%;opacity:.09;mix-blend-mode:overlay;animation:grain 1s steps(5) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-6%,3%)}40%{transform:translate(4%,-5%)}60%{transform:translate(-3%,6%)}80%{transform:translate(5%,2%)}}
+</style>
+<div id="stage" role="img" aria-label="A pixel-art bonfire on a Baltic beach by a pine forest, seen by a slowly moving camera">
+  <canvas id="px"></canvas><canvas id="glow"></canvas>
+  <div class="fx" id="warm"></div><div class="fx" id="grain"></div><div class="fx" id="vig"></div>
+</div>
+
+<style>
+#win{position:fixed;left:16px;bottom:44px;width:min(500px,44vw);padding:3px;z-index:3}
+.title{background:var(--navy);color:#fff;font-weight:700;height:22px;display:flex;align-items:center;gap:5px;padding:0 3px 0 4px;user-select:none}
+@media(min-width:900px){#tbar{cursor:move}}
+.title span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title svg,.ico{flex:none;image-rendering:pixelated}
+.tb{display:flex;gap:2px}.tb button+button.x{margin-left:2px}
+.tb button{width:18px;height:16px;min-height:0;padding:0;display:grid;place-items:center}
+button,.btn{font:inherit;color:#000;background:var(--face);border:0;border-radius:0;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);cursor:default}
+.btn{min-height:30px;padding:4px 14px}
+button:active,button[aria-pressed=true]{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh)}
+.btn:active,.btn[aria-pressed=true]{padding:5px 13px 3px 15px}
+button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.tb button:focus-visible{outline-offset:-3px}
+button[aria-disabled=true] svg{opacity:.45}
+.tabs{display:flex;padding:6px 2px 0;position:relative;z-index:1}
+.tab{padding:4px 12px 5px;margin-top:2px;box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh);border-radius:3px 3px 0 0}
+.tab:active{box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh)}
+.tab[aria-selected=true]{margin-top:0;padding-bottom:9px;margin-bottom:-3px;position:relative;z-index:2;background:var(--face)}
+.sheet{padding:12px 12px 12px;min-height:226px}
+.sheet[hidden]{display:none}
+.lead{margin:0 0 10px}
+.yrrow{display:flex;gap:10px;align-items:center}
+.field{background:#fff;padding:4px 10px 3px}
+#yr{font-size:28px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;flex:none}
+#cap{margin:0;flex:1}
+.track{margin-top:10px;padding:0 1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:default}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--face);box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px var(--lt)}
+input[type=range]::-moz-range-track{height:6px;background:var(--face);box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px var(--lt)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-8px;background:var(--face);border:0;border-radius:0;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt)}
+input[type=range]::-moz-range-thumb{width:12px;height:22px;background:var(--face);border:0;border-radius:0;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt)}
+input[type=range]:focus-visible{outline:1px dotted #000;outline-offset:1px}
+.ticks{height:5px;margin:0 6px;background-image:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 100%)}
+.ends{display:flex;justify-content:space-between;margin-top:2px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.opt{display:flex;align-items:center;min-height:26px;gap:6px;cursor:default}
+input[type=radio],input[type=checkbox]{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin:0;flex:none;background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+input[type=radio]{border-radius:50%}
+input[type=radio]:checked{background:radial-gradient(circle,#000 0 2px,#fff 2.6px)}
+input[type=checkbox]:checked{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath d='M6 0h1v2H6zM5 1h1v2H5zM4 2h1v2H4zM3 3h1v2H3zM2 4h1v2H2zM1 3h1v2H1zM0 2h1v2H0z'/%3E%3C/svg%3E") center/7px no-repeat}
+input[type=radio]:focus-visible+span,input[type=checkbox]:focus-visible+span{outline:1px dotted #000}
+fieldset{border:1px solid var(--sh);box-shadow:1px 1px var(--hi),inset 1px 1px var(--hi);margin:6px 0 0;padding:12px 10px 8px;position:relative}
+legend{padding:0 4px;margin-left:-2px;background:var(--face);position:relative;line-height:1.2}
+.radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.grid label{display:grid;gap:3px}
+.combo{position:relative;display:block}
+select{-webkit-appearance:none;appearance:none;width:100%;font:inherit;color:#000;background:#fff;border:0;border-radius:0;min-height:26px;padding:4px 24px 4px 5px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+select:focus-visible{outline:none;background:var(--navy);color:#fff}
+.combo::after{content:"";position:absolute;right:2px;top:2px;bottom:2px;width:17px;pointer-events:none;background:var(--face) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z'/%3E%3C/svg%3E") center/7px 4px no-repeat;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi)}
+.note{margin:10px 0 0}
+.hint{color:#404040}.hint[hidden]{display:none}
+.about{background:#fff;padding:10px 12px;max-height:200px;overflow:auto}
+.about p{margin:0 0 9px}.about p:last-child{margin:0}
+.about a{color:#0000ee}.about a:visited{color:#551a8b}
+.about::-webkit-scrollbar{width:16px}
+.about::-webkit-scrollbar-track{background:repeating-conic-gradient(var(--hi) 0 25%,var(--face) 0 50%) 0 0/2px 2px}
+.about::-webkit-scrollbar-thumb{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi)}
+#spk{width:22px;height:20px;min-height:0;padding:0;display:grid;place-items:center;background:none;box-shadow:none;margin-right:4px}
+#spk:active{box-shadow:none}
+#spk .no{display:none}#spk.off .no{display:inline}#spk.off .wv{display:none}
+.status{display:flex;gap:2px;margin-top:3px}
+.sb{box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);padding:3px 6px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb+.sb{flex:0 1 auto}
+@media(max-width:899px){#win{left:6px;right:6px;width:auto;bottom:38px}.sheet{min-height:0;padding:10px}.lead{display:none}#yr{font-size:24px}.about{max-height:34vh}.tab{padding-left:9px;padding-right:9px}}
+@media(pointer:coarse){.btn,select{min-height:44px}.opt{min-height:40px}.tab{padding:8px 14px}}
+</style>
+<div id="win" class="out" role="dialog" aria-label="A fire lit in 1995">
+  <div class="title" id="tbar">
+    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M7 2h2v2h1v2h1v3H5V6h1V4h1z"/><path fill="#ff7a1a" d="M4 7h1v2h6V7h1v4H4z"/><path fill="#c22d0d" d="M3 10h10v2H3z"/><path fill="#6b3a1e" d="M2 12h12v2H2z"/></svg>
+    <span>A fire lit in 1995</span>
+    <div class="tb">
+      <button id="bmin" aria-label="Minimise"><svg width="8" height="7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 5h6v2H0z"/></svg></button>
+      <button id="bmax" aria-label="Maximise (not available)" aria-disabled="true"><svg width="9" height="9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v2H0zM0 2h1v7H0zM8 2h1v7H8zM1 8h7v1H1z"/></svg></button>
+      <button id="bclose" class="x" aria-label="Close"><svg width="8" height="7" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z"/></svg></button>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="t1" data-t="p1" aria-controls="p1" aria-selected="true">Timeline</button>
+    <button class="tab" role="tab" id="t2" data-t="p2" aria-controls="p2" aria-selected="false" tabindex="-1">Camera</button>
+    <button class="tab" role="tab" id="t3" data-t="p3" aria-controls="p3" aria-selected="false" tabindex="-1">Sky</button>
+    <button class="tab" role="tab" id="t4" data-t="p4" aria-controls="p4" aria-selected="false" tabindex="-1">About</button>
+  </div>
+  <div class="sheet out" role="tabpanel" id="p1" aria-labelledby="t1">
+    <p class="lead">It grows a little every year, for as long as there are years.</p>
+    <div class="yrrow"><div class="field in" id="yr"></div><p id="cap"></p></div>
+    <div class="track">
+      <input id="year" type="range" min="1995" max="2026" step="1" value="2026" aria-label="Year to view">
+      <div class="ticks" id="ticks"></div>
+      <div class="ends"><span>1995</span><span id="endLbl">now</span></div>
+    </div>
+    <div class="btns">
+      <button class="btn" id="play">Watch it grow</button>
+      <button class="btn" id="now">Today</button>
+      <label class="opt"><input type="checkbox" id="snd" checked><span>Sound</span></label><span id="sndhint" class="hint">starts on your first click or tap</span>
+    </div>
+  </div>
+  <div class="sheet out" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+    <fieldset><legend>Camera position</legend><div class="radios" id="radios"></div></fieldset>
+    <p class="note">The tour holds each view for a while, then glides on. The camera keeps its distance as the fire grows.</p>
+  </div>
+  <div class="sheet out" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+    <fieldset><legend>Preview</legend><div class="grid">
+      <label>Time of day:<span class="combo"><select id="tod">
+        <option value="live">Live, real time</option><option value="sunrise">Sunrise</option><option value="morning">Morning</option><option value="noon">Midday</option><option value="afternoon">Afternoon</option><option value="golden">Golden hour</option><option value="sunset">Sunset</option><option value="blue">Blue hour</option><option value="night">Night</option>
+      </select></span></label>
+      <label>Season:<span class="combo"><select id="sea">
+        <option value="live">Live, today's date</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option>
+      </select></span></label>
+      <label>Weather:<span class="combo"><select id="wx">
+        <option value="live">Live, changes hourly</option><option value="clear">Clear</option><option value="cloudy">Broken clouds</option><option value="overcast">Overcast</option><option value="rain">Rain</option><option value="storm">Storm</option><option value="snow">Snow</option><option value="fog">Sea fog</option>
+      </select></span></label>
+    </div></fieldset>
+    <p class="note">The sun follows its real path over the Baltic coast at about 56°N. </p>
+  </div>
+  <div class="sheet out" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+    <div class="about in">
+      <p><b>Hi, my name's Vlad, it's nice to see you here.</b></p>
+      <p>The purpose of this project is to leave some sort of digital footprint in the endless spectrum of the worldwide web. Treat it as a place of reflection and meditation.</p>
+      <p>The bonfire is dynamic and it grows a little every year, for as long as there are years. The weather and the camera views are also dynamic and will change automatically, however you can manually switch them and play around if you want.</p>
+      <p>In the timeline you can see that it starts burning from year 1995, which is when I was born 🙂</p>
+      <p>Why did I choose a Baltic Sea setting? I have very warm memories from a family trip we did in Latvia, and it really hits home.</p>
+      <p>For any questions or testimonials, feel free to reach out to <span id="mail">me by email</span>.</p>
+    </div>
+  </div>
+  <div class="status"><div class="sb" id="cond"></div><div class="sb" id="vlab"></div></div>
+</div>
+
+<style>
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:32px;display:flex;align-items:center;gap:4px;padding:3px 3px 2px;z-index:5;background:var(--face);box-shadow:inset 0 1px var(--lt),inset 0 2px var(--hi)}
+#start{display:flex;align-items:center;gap:4px;font-weight:700;height:24px;padding:0 7px 0 5px}
+#taskbtn{display:flex;align-items:center;gap:5px;height:24px;padding:0 8px;flex:0 1 190px;text-align:left;white-space:nowrap;overflow:hidden}
+#taskbtn[aria-pressed=true]{font-weight:700;background:repeating-conic-gradient(var(--hi) 0 25%,var(--face) 0 50%) 0 0/2px 2px}
+#tray{margin-left:auto;height:24px;display:flex;align-items:center;padding:0 10px 0 4px;box-shadow:inset 1px 1px var(--sh),inset -1px -1px var(--hi);white-space:nowrap}
+#smenu{position:fixed;left:2px;bottom:30px;display:flex;padding:3px;z-index:6}
+#smenu[hidden]{display:none}
+.banner{width:24px;background:var(--sh);color:var(--face);font-weight:700;font-size:15px;white-space:nowrap;writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 2px;letter-spacing:.02em}
+.banner b{color:#fff}
+.items{display:flex;flex-direction:column;padding:2px 0}
+.mi{display:flex;align-items:center;gap:10px;width:200px;min-height:34px;padding:4px 12px 4px 8px;text-align:left;background:none;box-shadow:none}
+.mi:hover,.mi:focus-visible{background:var(--navy);color:#fff;outline:none}
+.mi:active{box-shadow:none}
+.sep{height:2px;margin:3px 2px;box-shadow:inset 0 1px var(--sh),inset 0 -1px var(--hi)}
+#dlg{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:rgba(0,0,0,.08)}
+#dlg[hidden]{display:none}
+.dwin{width:min(360px,92vw);padding:3px}
+.dbody{display:flex;gap:14px;align-items:flex-start;padding:16px 14px 6px}
+.dbody p{margin:0 0 4px}
+.dfoot{display:flex;justify-content:center;padding:8px 0 10px}
+.dfoot .btn{min-width:84px}
+</style>
+<div id="smenu" class="out" hidden>
+  <div class="banner">Vlad Strestian's <b>Bonfire</b></div>
+  <div class="items" role="menu">
+    <button class="mi" role="menuitem" data-act="play">Watch it grow</button>
+    <button class="mi" role="menuitem" data-act="now">Back to today</button>
+    <button class="mi" role="menuitem" data-act="tour">Camera: slow tour</button>
+    <button class="mi" role="menuitem" data-act="sound">Sound on or off</button>
+    <div class="sep"></div>
+    <button class="mi" role="menuitem" data-act="about">About…</button>
+    <button class="mi" role="menuitem" data-act="shut">Shut down…</button>
+  </div>
+</div>
+<div id="taskbar">
+  <button id="start" aria-haspopup="menu" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffb000" d="M6 3h4v1h2v1h1v2h1v2H2V7h1V5h1V4h2z"/><path fill="#ffe24a" d="M6 4h3v1h2v2H5V5h1z"/><path fill="#ff8a00" d="M7 0h2v2H7zM1 3h2v2H1zM13 3h2v2h-2z"/><path fill="#000080" d="M0 9h16v1H0z"/><path fill="#1f5fbf" d="M0 10h16v6H0z"/><path fill="#9fd0ff" d="M1 11h3v1H1zM11 12h3v1h-3zM3 14h3v1H3zM12 15h3v1h-3z"/><path fill="#ffb000" d="M5 10h6v1H5zM6 12h4v1H6zM7 14h2v1H7z"/></svg>Start</button>
+  <button id="taskbtn" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ffd23f" d="M7 2h2v2h1v2h1v3H5V6h1V4h1z"/><path fill="#ff7a1a" d="M4 7h1v2h6V7h1v4H4z"/><path fill="#c22d0d" d="M3 10h10v2H3z"/><path fill="#6b3a1e" d="M2 12h12v2H2z"/></svg>A fire lit in 1995</button>
+  <div id="tray"><button id="spk" aria-label="Sound on or off" title="Sound"><svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M2 6h3V5h1V4h1V3h1v10H7v-1H6v-1H5v-1H2z"/><path fill="#fff" d="M3 7h2v2H3z"/><path class="wv" fill="#000" d="M10 6h1v4h-1zM12 4h1v8h-1z"/><path class="no" fill="#e00" d="M9 4h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v-1h1v-1h1V9h1V7h-1V6h-1V5H9z"/></svg></button><span id="clock"></span></div>
+</div>
+<div id="dlg" hidden>
+  <div class="dwin out" role="alertdialog" aria-labelledby="dtitle" aria-describedby="dmsg">
+    <div class="title"><span id="dtitle">Bonfire</span></div>
+    <div class="dbody">
+      <svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#000"/><path fill="#000080" d="M14 7h4v4h-4zM14 13h4v12h-4z"/></svg>
+      <div id="dmsg"></div>
+    </div>
+    <div class="dfoot"><button class="btn" id="dok">OK</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const BIRTH=1995,BMONTH=8,BDAY=20,YMS=365.2425*864e5,T0=new Date(BIRTH,BMONTH,BDAY).getTime(),TAU=Math.PI*2,DEG=Math.PI/180,P=7.5,LAT=55.9*DEG,LON=21.07,TEX=.06,SEED=1998;
+const nowYears=()=>(Date.now()-T0)/YMS,CUR=new Date().getFullYear();
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,fract=x=>x-Math.floor(x);
+const sstep=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const hx=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));
+const hh=(x,y,k)=>fract(Math.sin(x*12.9898+y*78.233+k*37.719)*43758.5453);
+const mix=(a,b,t)=>[lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)],mulc=(a,b)=>[a[0]*b[0],a[1]*b[1],a[2]*b[2]],lum=c=>c[0]*.3+c[1]*.55+c[2]*.15;
+function noise1(seed,n=256){const r=mul(seed),t=new Float32Array(n);for(let i=0;i<n;i++)t[i]=r()*2-1;return x=>{const i=Math.floor(x),q=x-i,u=q*q*(3-2*q),a=t[((i%n)+n)%n],b=t[(((i+1)%n)+n)%n];return a+(b-a)*u}}
+function noise2(seed){const r=mul(seed),Pm=new Float32Array(4096);for(let i=0;i<4096;i++)Pm[i]=r();const h=(x,y)=>Pm[(Math.imul(x,73856093)^Math.imul(y,19349663))&4095];return(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),qx=x-xi,qy=y-yi,u=qx*qx*(3-2*qx),v=qy*qy*(3-2*qy);return lerp(lerp(h(xi,yi),h(xi+1,yi),u),lerp(h(xi,yi+1),h(xi+1,yi+1),u),v)}}
+const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)/16),bay=(x,y)=>BAY[(y&3)*4+(x&3)];
+function kf(list,v){if(v<=list[0][0])return list[0].slice(1);for(let i=1;i<list.length;i++)if(v<=list[i][0]){const a=list[i-1],b=list[i],t=(v-a[0])/(b[0]-a[0]);return a.slice(1).map((c,k)=>mix(c,b[k+1],t))}return list[list.length-1].slice(1)}
+
+// ---------- the world: one fixed shoreline, dunes, an uneven pine forest ----------
+const sn1=noise1(SEED+1),sn2=noise1(SEED+2),sn3=noise1(SEED+3),swpN=noise1(SEED+4),wob=noise1(80),wn1=noise1(77),wn2=noise1(78),fn=noise1(79);
+const setN=noise1(SEED+40),alN=noise1(SEED+44),drN=noise1(SEED+45);
+const nzA=noise2(SEED+9),cn=noise2(SEED+5),nz=noise2(SEED+7),dens=noise2(SEED+41),ageN=noise2(SEED+42),grove=noise2(SEED+43);
+const shore=X=>13+3*sn1(X*.035+40)+.8*sn2(X*.13+40);   // metres toward the sea (+Z)
+const fEdge=X=>Math.min(-13,-19-6*sn3(X*.028+11)-2.5*sn2(X*.11+3)-5*sstep(.2,.6,sn1(X*.012+7))); // bays and points
+const WD=(()=>{const x=.35,z=-1,l=Math.hypot(x,z);return[x/l,z/l]})(); // onshore breeze
+let T=0,SEA_E=1;
+// waves come in sets: each wave has its own height, varying along the shore and with the wind
+const wph=X=>T/P+swpN(X*.06)*.35+.6*drN(T*.015);
+const waveH=(n,X)=>clamp((.4+.6*(.5+.5*setN(n*.13)))*(.5+.95*hh(n,7,3))*(.7+.5*alN(X*.035+n*1.7))*SEA_E,.12,1.9);
+function reachM(X){const ph=wph(X),k=Math.floor(ph),s=ph-k;return(s<.28?1-(1-s/.28)**2:1-sstep(0,1,(s-.28)/.72))*waveH(k,X)*2.3}
+
+const TREES=[],TUFTS=[];
+{const r=mul(SEED+20),ry=[Math.sin(172*DEG),Math.cos(172*DEG)];
+ const clear=(x,z)=>{const al=x*ry[0]+z*ry[1],pp=Math.abs(x*ry[1]-z*ry[0]);return al>0&&pp<1.7+al*.025}; // sight line for the forest view
+ for(let gx=-210;gx<210;gx+=3)for(let gz=-160;gz<-8;gz+=3){const x=gx+r()*2.9,z=gz+r()*2.9,fe=fEdge(x),dp=fe-z;if(dp<-.5)continue;
+   if(r()>.42+.58*sstep(.25,.6,dens(x*.03,z*.03))||clear(x,z))continue;   // clumps and clearings
+   const gv=grove(x*.04+9,z*.04),type=gv>.64&&r()<.75?'birch':dp>25&&r()<.3?'spruce':r()<.07?'birch':'pine';
+   TREES.push({x,z,type,v:(r()*8)|0,s:(.5+.9*ageN(x*.02,z*.02))*(.5+.5*sstep(0,14,dp))*(.85+.3*r()),p:r()*TAU,bend:0})}
+ for(let x=-200;x<200;x+=1.8)if(r()<.45){const z=fEdge(x)+.5+r()*4;if(!clear(x,z))TREES.push({x,z,type:r()<.3?'birch':'pine',v:(r()*8)|0,s:.28+r()*.3,p:r()*TAU,bend:0})} // saplings in front of the edge
+ for(let i=0;i<14;i++){const x=(r()<.5?-1:1)*(24+r()*120),fe=fEdge(x),z=fe+4+r()*Math.max(0,shore(x)-fe-14);if(z<-5)TREES.push({x,z,type:'pine',v:(r()*8)|0,s:.4+r()*.3,p:r()*TAU,bend:3+r()*4})} // lone wind-bent dune pines
+ const q=mul(SEED+21);
+ for(let gx=-90;gx<90;gx+=1.9)for(let gz=-30;gz<6;gz+=1.9){const x=gx+q()*1.7,z=gz+q()*1.7;
+   if(z<fEdge(x)+1||z>shore(x)-5||x*x+z*z<9||q()<.35||(z>-3&&q()<.85))continue;TUFTS.push({x,z,v:(q()*4)|0,s:.7+q()*.6,p:q()*TAU})}}
+
+// ---------- sprites (regenerated when the season changes) ----------
+const PINE=hx('#2f4b2d'),SPRUCE=hx('#243c2a'),SNOW=[236,240,246];
+const SEAS={spring:{grass:'#86a24e',birch:'#a6cc6a',floor:'#4d5a32',sand:['#dcc8a2','#c2ab86']},summer:{grass:'#6e8f3e',birch:'#5f9a3a',floor:'#45512c',sand:['#e6d3ad','#cbb58e']},
+  autumn:{grass:'#b0965a',birch:'#e2a83c',floor:'#5e4a2c',sand:['#d2bd98','#b7a07e']},winter:{grass:'#b8ae90',birch:null,floor:'#5f5d58',sand:['#cfc2a8','#b4a68c']}};
+const TT={pine:.24,spruce:.22,birch:.22};
+const mkSpr=(w,h)=>({w,h,d:new Uint8ClampedArray(w*h*4)});
+function sp(s,x,y,c,k=1){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=s.w||y>=s.h)return;const i=(y*s.w+x)*4;s.d[i]=c[0]*k;s.d[i+1]=c[1]*k;s.d[i+2]=c[2]*k;s.d[i+3]=255}
+function lineS(s,x0,y0,x1,y1,c,k=1){const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)sp(s,lerp(x0,x1,i/n),lerp(y0,y1,i/n),c,k)}
+function blob(s,cx,cy,rx,ry,c,r,snow){for(let y=Math.floor(cy-ry);y<=cy+ry;y++)for(let x=Math.floor(cx-rx);x<=cx+rx;x++){const dx=(x-cx)/rx,dy=(y-cy)/ry;if(dx*dx+dy*dy>1-r()*.3)continue;
+  if(snow&&dy<-.3&&r()<snow){sp(s,x,y,SNOW);continue}const k=Math.floor((.85-dx*.18-dy*.28+(r()-.5)*.15)*5+bay(x,y))/5;sp(s,x,y,c,k)}}
+function mkPine(r,snow){const s=mkSpr(26,70),cx=13+(r()-.5)*2,lean=(r()-.5)*4,tx=y=>cx+lean*((69-y)/53)**2;
+  for(let y=69;y>=14;y--){const t=(69-y)/55,c=t>.4?[176,100,58]:[96,62,42];for(let k=0;k<(y>62?3:2);k++)sp(s,tx(y)-1+k,y,c,k===0?1.1:.8)}
+  const nb=4+(r()*3|0);for(let i=0;i<nb;i++){const by=4+r()*22,bx=tx(by)+(r()-.5)*15;lineS(s,tx(by+5),by+5,bx,by+1,[70,45,32]);blob(s,bx,by,3.5+r()*4,2.2+r()*1.8,PINE,r,snow?.55:0)}return s}
+function mkSpruce(r,snow){const s=mkSpr(20,56);for(let y=53;y<56;y++)sp(s,9,y,[80,52,36]),sp(s,10,y,[60,40,28]);
+  for(let y=1;y<54;y++){const t=y/53,hw=t*8.5-(y%5===0?1:0)+(r()-.5)*1.2;for(let x=Math.ceil(10-hw);x<=10+hw;x++){const sd=(x-10)/Math.max(1,hw);
+    if(snow&&y%5===1&&r()<.7)sp(s,x,y,SNOW);else sp(s,x,y,SPRUCE,Math.floor((.85-sd*.18+(y%5<2?.15:0)+(r()-.5)*.12)*5+bay(x,y))/5)}}return s}
+function mkBirch(r,season){const s=mkSpr(18,52),bc=SEAS[season].birch;
+  for(let y=51;y>=12;y--){sp(s,8,y,[232,228,218]);sp(s,9,y,[200,196,188]);if(r()<.18)sp(s,8+(r()<.5?1:0),y,[40,36,34])}
+  if(!bc){for(let i=0;i<7;i++){const y0=12+r()*22,dir=r()<.5?-1:1;lineS(s,8.5,y0,8.5+dir*(3+r()*5),y0-6-r()*8,[90,84,80])}return s}
+  for(let i=0;i<5;i++)blob(s,9+(r()-.5)*8,6+r()*20,3.5+r()*3,3+r()*3,hx(bc),r,0);return s}
+function mkTuft(r,season){const s=mkSpr(10,9),c=hx(SEAS[season].grass);const n=6+(r()*4|0);
+  for(let i=0;i<n;i++){const x0=5+(r()-.5)*3,x1=x0+(r()-.5)*7,y1=r()*4;lineS(s,x0,8,x1,y1,c,.7+r()*.5);if(season==='winter'&&r()<.6)sp(s,x1,y1,SNOW)}return s}
+function mkStone(r){const s=mkSpr(4,3);for(let y=0;y<3;y++)for(let x=0;x<4;x++){if(y===0&&(x===0||x===3))continue;const v=y===0?120:y===1?86:66,k=.9+r()*.2;sp(s,x,y,[v*k,v*.97*k,v*.94*k])}return s}
+let SPR=null,sprSeason='';
+function buildSprites(season){const r=mul(SEED+30+season.length),w=season==='winter';
+  SPR={pine:[0,1,2,3].map(()=>mkPine(r,w)),spruce:[0,1].map(()=>mkSpruce(r,w)),birch:[0,1,2].map(()=>mkBirch(r,season)),tuft:[0,1,2,3].map(()=>mkTuft(r,season)),stone:[mkStone(r),mkStone(r)]};sprSeason=season}
+
+// ---------- sun, sky, seasons and weather ----------
+const SKY_KF=[[-18,'#04060e','#0e1628','#1a2440'],[-9,'#0a1230','#26305a','#3a3a6a'],[-4,'#1c2352','#7a4a74','#c0607a'],[-1,'#2a3468','#d0706a','#f08a50'],[2,'#3a4c88','#f2a066','#ffb060'],[8,'#4a6ea8','#f3cf9e','#ffd590'],[20,'#4b82bf','#c6d9e6','#fff0d0'],[50,'#3a78c0','#d2e2ee','#fffbe8']].map(([e,...c])=>[e,...c.map(hx)]);
+const AMB_KF=[[-18,[.13,.16,.3]],[-8,[.22,.24,.42]],[-3,[.45,.38,.52]],[0,[.75,.52,.48]],[5,[.98,.78,.6]],[15,[1,.95,.86]],[40,[1,1,1]]];
+const WX={clear:{cloud:.12,rain:0,snow:0,fog:0,wind:.35,n:'clear sky'},cloudy:{cloud:.5,rain:0,snow:0,fog:0,wind:.5,n:'broken clouds'},overcast:{cloud:.88,rain:0,snow:0,fog:.1,wind:.45,n:'overcast'},
+  rain:{cloud:.95,rain:.6,snow:0,fog:.15,wind:.6,n:'rain'},storm:{cloud:1,rain:1,snow:0,fog:.2,wind:1,n:'storm'},snow:{cloud:.9,rain:0,snow:.75,fog:.2,wind:.4,n:'snowfall'},fog:{cloud:.6,rain:0,snow:0,fog:.85,wind:.12,n:'sea fog'}};
+const WXW={winter:{clear:.2,cloudy:.25,overcast:.2,snow:.25,fog:.1},spring:{clear:.35,cloudy:.3,rain:.2,fog:.15},summer:{clear:.5,cloudy:.3,rain:.12,storm:.05,fog:.03},autumn:{clear:.2,cloudy:.25,overcast:.15,rain:.25,storm:.08,fog:.07}};
+const SD={spring:[3,25],summer:[6,10],autumn:[9,12],winter:[0,20]};
+function wxPick(block,season){const r=mul(block*9973+17);r();const u=r();let acc=0;for(const[k,p]of Object.entries(WXW[season])){acc+=p;if(u<acc)return k}return'clear'}
+function solar(ms){const d=new Date(ms),doy=(ms-Date.UTC(d.getUTCFullYear(),0,0))/864e5,h=((ms/36e5)%24+24)%24;
+  const dec=-23.44*DEG*Math.cos(TAU*(doy+10)/365),ha=((h+LON/15)-12)*15*DEG;
+  const el=Math.asin(Math.sin(LAT)*Math.sin(dec)+Math.cos(LAT)*Math.cos(dec)*Math.cos(ha));
+  const az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(LAT)-Math.tan(dec)*Math.cos(LAT))+Math.PI;return{el,az,doy}}
+const baltOff=ms=>{const m=new Date(ms).getUTCMonth();return m>=3&&m<=9?3:2};
+function todLocal(o,day,off){const el=lh=>solar(day+(lh-off)*36e5).el;let sr=6,ss=18;
+  for(let h=0;h<24;h+=.05){const a=el(h),b=el(h+.05);if(a<0&&b>=0)sr=h;if(a>=0&&b<0)ss=h}
+  const noon=12-LON/15+off;return{sunrise:sr,morning:sr+2.5,noon,afternoon:noon+3.2,golden:ss-.7,sunset:ss,blue:ss+.6,night:24.5}[o]??12}
+let ENV=null;
+function updEnv(){
+  const now=Date.now(),d=new Date(now),sO=$('sea').value,tO=$('tod').value,wO=$('wx').value,yr=d.getUTCFullYear();
+  const day=sO==='live'?Date.UTC(yr,d.getUTCMonth(),d.getUTCDate()):Date.UTC(yr,SD[sO][0],SD[sO][1]),off=baltOff(day);
+  let uh=((now/36e5)%24+24)%24;if(tO!=='live')uh=todLocal(tO,day,off)-off;
+  const ms=day+uh*36e5,S=solar(ms),ed=S.el/DEG,doy=S.doy;
+  const season=sO!=='live'?sO:doy<60||doy>=335?'winter':doy<152?'spring':doy<244?'summer':'autumn';
+  let wx;if(wO!=='live')wx={...WX[wO]};else{const bl=ms/(4*36e5),k=Math.floor(bl),q=sstep(.85,1,bl-k),a=WX[wxPick(k,season)],b=WX[wxPick(k+1,season)];wx={n:q<.5?a.n:b.n};for(const p of['cloud','rain','snow','fog','wind'])wx[p]=lerp(a[p],b[p],q)}
+  let[zen,hor,glow]=kf(SKY_KF,ed),[amb]=kf(AMB_KF,ed);const cl=wx.cloud,grey=c=>{const l=lum(c);return[l*.98,l,l*1.03]};
+  zen=mix(zen,grey(zen).map(v=>v*.92),cl*.8);hor=mix(hor,grey(hor),cl*.7);glow=mix(glow,grey(glow),cl*.55);amb=mix(amb,grey(amb),cl*.5).map(v=>v*(1-cl*.28));
+  const syaw=S.az-1.5*Math.PI,myaw=syaw+Math.PI,mel=clamp(-S.el*.7+.3,.2,.9),moonA=sstep(-3,-9,ed)*(1-cl*.85),sunGl=ed>-1;
+  const sand=SEAS[season].sand.map(c=>mulc(hx(c),amb)),snowC=season==='winter'?.6+.4*wx.snow:wx.snow*.4;
+  // celebrations, by the date on the Baltic coast: birthday, Christmas (24-26 Dec), New Year's Eve (31 Dec until 2am on 1 Jan)
+  const ld=new Date(ms+off*36e5),lm=ld.getUTCMonth(),dd=ld.getUTCDate(),lhh=ld.getUTCHours()+ld.getUTCMinutes()/60;
+  const nye=(lm===11&&dd===31)||(lm===0&&dd===1&&lhh<2),fest=lm===BMONTH&&dd===BDAY?'bday':nye?'nye':lm===11&&dd>=24&&dd<=26?'xmas':'';
+  const finale=nye&&((lm===11&&lhh>=23.8)||(lm===0&&lhh<.5)),newYear=lm===0;
+  const lh=((uh+off)%24+24)%24,hm=`${String(Math.floor(lh)).padStart(2,'0')}:${String(Math.floor(fract(lh)*60)).padStart(2,'0')}`;
+  ENV={fest,finale,newYear,el:S.el,ss:Math.sin(S.el),cs:Math.cos(S.el),syaw,myaw,mss:Math.sin(mel),mcs:Math.cos(mel),zen,hor,glow,amb,ambL:lum(amb),season,...wx,snowC,
+    warm:sstep(-9,-1,ed)*(1-sstep(5,22,ed))*(1-cl*.7),sunA:(1-sstep(.55,.92,cl))*(ed>-2?1:0),sunC:mix(glow,[255,252,235],sstep(2,25,ed)),stars:sstep(-5,-12,ed)*(1-cl)*(1-wx.fog),moonA,
+    glintYaw:sunGl?syaw:myaw,glintA:sunGl?(1-cl)*sstep(-1,4,ed):moonA*.5,glintC:sunGl?mix(glow,[255,255,255],sstep(5,30,ed)):[200,210,240],
+    cloudCol:mix(mulc([235,238,245],amb),glow,sstep(-9,-1,ed)*(1-sstep(5,22,ed))*.5).map(v=>v*(1-cl*.25)),
+    seaDeep:mulc(hx('#2e4f5a'),amb),seaShal:mulc(hx('#5c8380'),amb),foam:mulc([238,242,240],amb).map(v=>Math.max(v,40)),
+    sand0:sand[0],sand1:sand[1],wet:mulc(sand[0],[.6,.6,.64]),floor:mulc(hx(SEAS[season].floor),amb),grassC:mulc(hx(SEAS[season].grass),amb),snowCol:mulc(SNOW,amb),
+    fogC:mix(hor,mulc([205,208,212],amb),.5),
+    label:`${{bday:"Vlad's birthday, ",xmas:'Christmas, ',nye:newYear?'New Year, ':"New Year's Eve, "}[fest]||''}${season[0].toUpperCase()+season.slice(1)}, ${wx.n}, ${hm} on the coast${sO!=='live'||tO!=='live'||wO!=='live'?' (preview)':''}`};
+  if(sprSeason!==season)buildSprites(season);
+}
+
+// ---------- fire ----------
+const RAMP=[[0,38,6,6],[.12,90,14,10],[.24,150,30,10],[.36,200,58,12],[.48,232,92,18],[.6,247,132,30],[.72,252,176,58],[.84,255,214,112],[1,255,248,214]];
+function ramp(v){v=Math.floor(clamp(v,0,1)*16)/16;let k=1;while(k<RAMP.length-1&&RAMP[k][0]<v)k++;const a=RAMP[k-1],b=RAMP[k],q=(v-a[0])/(b[0]-a[0]);return[lerp(a[1],b[1],q),lerp(a[2],b[2],q),lerp(a[3],b[3],q)]}
+// The fire grows forever, but logarithmically: it gains character, not just size.
+function growth(y){
+  y=Math.max(0,y);const L=Math.log2(1+y),r=mul(BIRTH*31+Math.floor(y)*7919);
+  const g={y,L,srcW:1.6+4.2*L,hF:3+6.3*L,logs:2+Math.floor(L),stones:6+Math.floor(y/10),sparks:1+3.2*L,k:Math.min(1,L/5),
+    lean:(r()-.5)*.3,tint:[1+(r()-.5)*.1,1+(r()-.5)*.16,1+(r()-.5)*.2],ang:r()*TAU};
+  g.baseR=g.srcW*TEX*.55+.32;let left=g.stones,ring=0;while(left>0){left-=Math.floor(TAU*(g.baseR+ring*.34)/.24);ring++}g.ringR=g.baseR+(ring-1)*.34;
+  g.light=.62*(1-ENV.ambL*.8)*(.3+.7*g.k)*(.86+.14*fn(T*6));g.Rm=.8+g.srcW*TEX*2.4;
+  if(ENV.fest){g.sparks*=1.8;g.light*=1.15;g.tint=[g.tint[0]*1.04,g.tint[1]*1.1,g.tint[2]*.82]}return g}
+const FW=96,FH=96,heat=new Float32Array(FW*FH),FS={w:FW,h:FH+10,d:new Uint8ClampedArray(FW*(FH+10)*4)};
+function stepFire(g,w){
+  const half=Math.max(.7,g.srcW/2),c=FW/2,row=(FH-1)*FW,dk=1/Math.max(2,g.hF),bias=clamp(w*.55*CAM.lean+g.lean,-.9,.9);
+  for(let x=0;x<FW;x++){const d=Math.abs(x+.5-c)/half;heat[row+x]=d<1?(1-d*d*.45)*(.72+.28*fn(x*.4+T*3.3)):0}
+  for(let y=1;y<FH;y++)for(let x=1;x<FW-1;x++){const s=y*FW+x,v=heat[s];let dr=(Math.random()*3|0)-1;
+    if(bias>0&&Math.random()<bias)dr++;else if(bias<0&&Math.random()<-bias)dr--;heat[s-FW+dr]=v>0?Math.max(0,v-Math.random()*2*dk):0}
+}
+function fsPut(x,y,r,g,b,a){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=FW||y>=FS.h)return;const i=(y*FW+x)*4,d=FS.d;
+  if(!d[i+3]||a>=1){d[i]=r;d[i+1]=g;d[i+2]=b}else{d[i]+=(r-d[i])*a;d[i+1]+=(g-d[i+1])*a;d[i+2]+=(b-d[i+2])*a}d[i+3]=Math.max(d[i+3],a*255)}
+function buildFire(g){
+  FS.d.fill(0);const c=FW/2,tw=Math.floor(T*5),crx=g.srcW*.55+1.5,cry=Math.max(1,crx*.28),t=g.tint;
+  for(let yy=-Math.ceil(cry);yy<=Math.ceil(cry);yy++)for(let xx=-Math.ceil(crx);xx<=Math.ceil(crx);xx++){const d=xx*xx/(crx*crx)+yy*yy/(cry*cry);if(d>1)continue;const k=ramp((.3+.5*hh(xx,yy,tw))*(1-d*.6));fsPut(c+xx,FH+yy,k[0],k[1],k[2],1)}
+  for(let y=0;y<FH-1;y++)for(let x=0;x<FW;x++){const v=heat[y*FW+x];if(v<.05)continue;const k=ramp(v);fsPut(x,y,k[0]*t[0],k[1]*t[1],k[2]*t[2],Math.min(1,v*3.2))}
+  const nl=g.logs,lw=g.srcW*.6+1,lh=Math.max(2,g.hF*.3);
+  for(let i=0;i<nl;i++){const u=nl>1?i/(nl-1)-.5:0,x0=c+u*lw*2,x1=c+u*lw*.35,n=Math.ceil(Math.max(Math.abs(x1-x0),lh+1));
+    for(let k=0;k<=n;k++){const p=k/n,x=lerp(x0,x1,p),y=lerp(FH+1,FH-lh,p);if(p>.45&&hh(Math.round(x),Math.round(y),tw)>.5){const e=ramp(.55+.3*hh(y,x,tw));fsPut(x,y,e[0],e[1],e[2],1)}else fsPut(x,y,48,30,22,1)}}
+}
+const sparks=[];
+function updSparks(g,w,dt){
+  for(let n=g.sparks*dt;n>0;n--)if(Math.random()<n&&sparks.length<400){const a=Math.random()*TAU,rr=Math.random()*g.srcW*TEX*.3;
+    sparks.push({x:Math.cos(a)*rr,z:Math.sin(a)*rr,y:Math.random()*g.hF*TEX*.4,vx:0,vz:0,vy:(.6+Math.random()*1.3)*(.5+.5*g.k),l:0,L:.8+Math.random()*2.4*(.4+.6*g.k),p:Math.random()*9})}
+  for(let i=sparks.length;i--;){const s=sparks[i];s.l+=dt;if(s.l>s.L){sparks.splice(i,1);continue}
+    s.vx+=(WD[0]*w*1.3-s.vx)*dt*.9+Math.sin(T*4+s.p)*.5*dt;s.vz+=(WD[1]*w*1.3-s.vz)*dt*.9+Math.cos(T*3+s.p)*.5*dt;s.x+=s.vx*dt;s.z+=s.vz*dt;s.y+=s.vy*dt;s.vy*=1-dt*.15}
+}
+
+// ---------- camera: a slow tour that keeps the fire in frame however big it gets ----------
+// th: angle around the fire (180 = inland side), r: distance, h: height, fr: most of the screen height the fire may fill
+const VIEWS=[{id:'beach',n:'On the beach',th:172,r:8,h:1.7,fr:.3},{id:'close',n:'Close to the fire',th:208,r:2.8,h:1.05,fr:.42},{id:'grass',n:'Through the dune grass',th:232,r:10,h:.45,fr:.26},
+  {id:'side',n:'From the side',th:90,r:12,h:1.5,fr:.28},{id:'above',n:'From above',th:150,r:28,h:42,fr:.15},{id:'shore',n:'From the water',th:12,r:8,h:1.6,fr:.3},
+  {id:'waterline',n:'Along the waterline',th:55,r:15,h:1.2,fr:.26},{id:'forest',n:'From the forest',th:172,r:36,h:3.2,fr:.13}];
+const HOLD=18,MOVE=7,CAM={x:0,z:-8,h:1.7,yaw:0,sy:0,cy:1,hY:0,lean:0};
+let vi=0,curGoal=0,vFrom=null,vP=1,vHold=0,camS=null,TX=.64,TY=.72,TXs=-1,TYs=-1,viewSel='auto';
+function goalOf(v,g){const fh=(g.hF+6)*TEX,r=Math.max(v.r,fh*FL/(v.fr*H),g.ringR*2*FL/(.62*W));return{th:v.th,r,h:v.h+(r-v.r)*.12}}
+function updCam(dt,g){
+  let want=viewSel==='auto'?vi:Math.max(0,VIEWS.findIndex(v=>v.id===viewSel));
+  if(viewSel==='auto'&&vP>=1){vHold+=dt;if(vHold>HOLD){vHold=0;want=vi=(vi+1)%VIEWS.length}}
+  if(want!==curGoal){curGoal=want;vi=want;vFrom={...camS};vP=0;vHold=0}
+  const goal=goalOf(VIEWS[curGoal],g);
+  if(!camS)camS=goal;
+  if(vP<1){vP=Math.min(1,vP+dt/MOVE);const inw=goal.r<vFrom.r,e=x=>x*x*(3-2*x),pr=e(clamp(inw?vP/.6:(vP-.4)/.6,0,1)),pa=e(clamp(inw?(vP-.4)/.6:vP/.6,0,1));
+    const dth=((goal.th-vFrom.th)%360+540)%360-180;camS={th:vFrom.th+dth*pa,r:lerp(vFrom.r,goal.r,pr),h:lerp(vFrom.h,goal.h,e(vP))}}
+  else camS=goal;
+  if(TXs<0){TXs=TX;TYs=TY}TXs+=(TX-TXs)*Math.min(1,dt*2);TYs+=(TY-TYs)*Math.min(1,dt*2);
+  const rad=camS.th*DEG;CAM.x=camS.r*Math.sin(rad);CAM.z=camS.r*Math.cos(rad);CAM.h=camS.h+.04*Math.sin(T*.37);
+  const aq=Math.atan((TXs*W-W/2)/FL);CAM.yaw=Math.atan2(-CAM.x,-CAM.z)-aq+.006*Math.sin(T*.21);CAM.sy=Math.sin(CAM.yaw);CAM.cy=Math.cos(CAM.yaw);
+  CAM.hY=clamp(TYs*H-FL*CAM.h/(camS.r*Math.cos(aq)),-3*H,.72*H);CAM.lean=WD[0]*CAM.cy-WD[1]*CAM.sy;
+}
+
+// ---------- rendering ----------
+const STG=$('stage'),A=$('px'),B=$('glow'),cx=A.getContext('2d'),gx=B.getContext('2d');
+let W=0,H=0,S=2,FL=200,img,D,gimg,G,colU,colSA,colCA,colCD,colMD,colGD,horC,o0=0,o1=0,o2=0;
+function layout(){
+  const cw=STG.clientWidth,ch=STG.clientHeight;S=Math.max(2,Math.round(Math.sqrt(cw*ch/62000)));
+  W=Math.ceil(cw/S);H=Math.ceil(ch/S);A.width=B.width=W;A.height=B.height=H;FL=Math.min(H*.95,W*1.1);
+  img=cx.createImageData(W,H);D=img.data;gimg=gx.createImageData(W,H);G=gimg.data;
+  colU=new Float32Array(W);colSA=new Float32Array(W);colCA=new Float32Array(W);colCD=new Float32Array(W);colMD=new Float32Array(W);colGD=new Float32Array(W);horC=new Float32Array(W*3);
+  placeTarget();
+}
+function put(x,y,r,g,b,a=1){x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;
+  if(a>=1){D[i]=r;D[i+1]=g;D[i+2]=b}else{D[i]+=(r-D[i])*a;D[i+1]+=(g-D[i+1])*a;D[i+2]+=(b-D[i+2])*a}}
+
+function skyCol(e,se,ce,x,y,full){
+  const E=ENV,k=Math.pow(sstep(0,.9,e),.6);
+  let r=lerp(E.hor[0],E.zen[0],k),g=lerp(E.hor[1],E.zen[1],k),b=lerp(E.hor[2],E.zen[2],k);
+  const cd=colCD[x],wm=E.warm*Math.pow(.5+.5*cd,3)*(1-sstep(0,.5,e));
+  if(wm>0){r=lerp(r,E.glow[0],wm*.75);g=lerp(g,E.glow[1],wm*.75);b=lerp(b,E.glow[2],wm*.75)}
+  if(full){
+    if(E.sunA>0){const ca=se*E.ss+ce*E.cs*cd;if(ca>.9994){r=lerp(r,E.sunC[0],E.sunA);g=lerp(g,E.sunC[1],E.sunA);b=lerp(b,E.sunC[2],E.sunA)}
+      else if(ca>.93){const h=((ca-.93)/.07)**3*.55*E.sunA;r=lerp(r,E.glow[0],h);g=lerp(g,E.glow[1],h);b=lerp(b,E.glow[2],h)}}
+    if(E.moonA>0){const ca=se*E.mss+ce*E.mcs*colMD[x];if(ca>.99975){r=lerp(r,235,E.moonA);g=lerp(g,238,E.moonA);b=lerp(b,250,E.moonA)}
+      else if(ca>.985){const h=((ca-.985)/.015)**2*.3*E.moonA;r=lerp(r,180,h);g=lerp(g,190,h);b=lerp(b,220,h)}}
+    if(E.stars>0){const ax=Math.round(Math.atan2(colSA[x],colCA[x])*160),ey=Math.round(e*160);if(hh(ax,ey,1)>.9935){const tv=(.55+.45*Math.sin(T*2.3+ax))*E.stars*190;r+=tv;g+=tv;b+=tv}}
+    if(E.cloud>.03&&e>.012){const it=ce/se,cu=colSA[x]*it,cv=colCA[x]*it,dn=cn(cu*1.1+T*.01,cv*1.1)*.65+cn(cu*3.3+T*.02,cv*3.3)*.35,th=1-E.cloud*.85,a=sstep(th-.05,th+.18,dn)*sstep(.012,.07,e);
+      if(a>bay(x,y)*.9+.05){const sh=1-clamp((dn-th)*1.2,0,.45),cc=E.cloudCol;r=lerp(r,cc[0]*sh,.85);g=lerp(g,cc[1]*sh,.85);b=lerp(b,cc[2]*sh,.85)}}
+    if(E.fog>0){const fk=E.fog*(.55+.45*(1-sstep(0,.5,e)));r=lerp(r,E.fogC[0],fk);g=lerp(g,E.fogC[1],fk);b=lerp(b,E.fogC[2],fk)}
+  }
+  o0=r;o1=g;o2=b;
+}
+
+function paint(g,w){
+  const E=ENV,C=CAM,sy=C.sy,cy=C.cy,hY=C.hY,fI=g.light,R2=g.Rm*g.Rm,tw=Math.floor(T*6);
+  for(let x=0;x<W;x++){const u=(x+.5-W/2)/FL,a=C.yaw+Math.atan(u);colU[x]=u;colSA[x]=Math.sin(a);colCA[x]=Math.cos(a);colCD[x]=Math.cos(a-E.syaw);colMD[x]=Math.cos(a-E.myaw);
+    let gd=((a-E.glintYaw)%TAU+TAU)%TAU;if(gd>Math.PI)gd=TAU-gd;colGD[x]=gd;skyCol(0,0,1,x,0,false);horC[x*3]=o0;horC[x*3+1]=o1;horC[x*3+2]=o2;
+    if(E.fog>0){horC[x*3]=lerp(o0,E.fogC[0],E.fog);horC[x*3+1]=lerp(o1,E.fogC[1],E.fog);horC[x*3+2]=lerp(o2,E.fogC[2],E.fog)}}
+  let i=0;
+  for(let y=0;y<H;y++){
+    const dyp=y+.5-hY;
+    if(dyp<=0){const e=Math.atan(-dyp/FL),se=Math.sin(e),ce=Math.cos(e);for(let x=0;x<W;x++,i+=4){skyCol(e,se,ce,x,y,true);D[i]=o0;D[i+1]=o1;D[i+2]=o2;D[i+3]=255}continue}
+    const t=FL*C.h/dyp,haze=sstep(60,600,t)*.8,fogk=E.fog*(1-Math.exp(-t/28)),vis=1-sstep(60,220,t),det=t<70;
+    for(let x=0;x<W;x++,i+=4){
+      const lat=colU[x]*t,X=C.x+sy*t+cy*lat,Z=C.z+cy*t-sy*lat,sh=shore(X);let r,gg,b,lf=1;
+      if(Z>sh){ // sea
+        const d=Z-sh,m=sstep(0,10,d);r=lerp(E.seaShal[0],E.seaDeep[0],m);gg=lerp(E.seaShal[1],E.seaDeep[1],m);b=lerp(E.seaShal[2],E.seaDeep[2],m);
+        const fr=sstep(15,300,t)*.85,j=x*3;r=lerp(r,horC[j],fr);gg=lerp(gg,horC[j+1],fr);b=lerp(b,horC[j+2],fr);
+        if(vis>0){const nf=1-sstep(0,35,d),pw=d/7+wph(X)+.14*wob(X*.03+d*.04+T*.05)*Math.min(1,d/12),cs=Math.cos(TAU*pw),hN=waveH(Math.round(pw),X);let fm=0;
+          if(cs>.92-.25*nf*hN)fm=vis*(.1+.5*nf)*Math.min(1,hN);else if(cs<-.55){const k=1-vis*.15*hN;r*=k;gg*=k;b*=k}
+          const bz=1.2+3.6*hN;if(d<bz){const br=1-d/bz;if(cs>.4-br*.6&&nzA(X*1.3+T*.8,Z*1.3)>.55-br*.3*hN)fm=.85*vis}
+          if(cs>.3&&nzA(X*.5+T*.9,Z*.5-T*.3)>.86-w*.22-(hN-1)*.08)fm=Math.max(fm,.8*vis);
+          if(fm>0){r=lerp(r,E.foam[0],fm);gg=lerp(gg,E.foam[1],fm);b=lerp(b,E.foam[2],fm)}}
+        if(E.glintA>0){const gd=colGD[x],gw=.03+1.6/(t+4);if(gd<gw&&hh(Math.round(X*2),Math.round(Z*2),tw)>.72+gd/gw*.26){const k=.8*E.glintA;r=lerp(r,E.glintC[0],k);gg=lerp(gg,E.glintC[1],k);b=lerp(b,E.glintC[2],k)}}
+        lf=.45;
+      }else{ // land
+        const m=sstep(sh,sh-25,Z),tx=det?1+(nz(X*1.6,Z*1.6)-.5)*.2:1;r=lerp(E.sand0[0],E.sand1[0],m)*tx;gg=lerp(E.sand0[1],E.sand1[1],m)*tx;b=lerp(E.sand0[2],E.sand1[2],m)*tx;
+        const fe=fEdge(X);
+        if(Z<sh-7){const k=.3*sstep(sh-7,sh-13,Z)*(det?sstep(.4,.7,nz(X*.8,Z*.8)):.5);r=lerp(r,E.grassC[0],k);gg=lerp(gg,E.grassC[1],k);b=lerp(b,E.grassC[2],k)}
+        if(Z<fe+3){const k=sstep(fe+3,fe-1,Z),n2=det?.8+nz(X*1.1,Z*1.1)*.4:1;r=lerp(r,E.floor[0]*n2,k);gg=lerp(gg,E.floor[1]*n2,k);b=lerp(b,E.floor[2]*n2,k)}
+        if(Z>sh-4.6){const wm=sstep(sh-3.8,sh,Z)*.72;r=lerp(r,E.wet[0],wm);gg=lerp(gg,E.wet[1],wm);b=lerp(b,E.wet[2],wm);
+          const ew=sh-reachM(X);if(Z>ew){const c=E.seaShal;r=lerp(r,c[0],.5);gg=lerp(gg,c[1],.5);b=lerp(b,c[2],.5);
+            const fm=Z-ew<.22?.95:nzA(X*2,Z*2+T*.3)>.66?.6:.15;r=lerp(r,E.foam[0],fm);gg=lerp(gg,E.foam[1],fm);b=lerp(b,E.foam[2],fm)}}
+        if(E.snowC>0&&Z<sh-2.2){const k=E.snowC*sstep(.3,.6,(det?nz(X*.7,Z*.7):.5)+.3*E.snowC)*sstep(sh-2.2,sh-4,Z);r=lerp(r,E.snowCol[0],k);gg=lerp(gg,E.snowCol[1],k);b=lerp(b,E.snowCol[2],k)}
+      }
+      const L=(fI*R2/(R2+X*X+Z*Z)-.02)*lf;if(L>0){const q=Math.floor(L*9+bay(x,y))/9;r+=255*q;gg+=135*q;b+=55*q}
+      if(haze>0){const j=x*3;r=lerp(r,horC[j],haze);gg=lerp(gg,horC[j+1],haze);b=lerp(b,horC[j+2],haze)}
+      if(fogk>0){r=lerp(r,E.fogC[0],fogk);gg=lerp(gg,E.fogC[1],fogk);b=lerp(b,E.fogC[2],fogk)}
+      D[i]=r;D[i+1]=gg;D[i+2]=b;D[i+3]=255;
+    }
+  }
+}
+
+function blit(o,col,fogT,fk,shear){
+  const s=o.s,sc=FL*o.tex/o.dp,sw=s.w*sc,gy=CAM.hY+FL*CAM.h/o.dp,y0=gy-o.base*sc,x0=W/2+FL*o.lt/o.dp-sw/2,inv=1/sc;
+  if(y0>=H||y0+s.h*sc<0)return;
+  const ya=Math.max(0,Math.floor(y0)),yb=Math.min(H-1,Math.ceil(y0+s.h*sc)-1);
+  for(let y=ya;y<=yb;y++){const ty=Math.floor((y+.5-y0)*inv);if(ty<0||ty>=s.h)continue;const q=1-ty/s.h,xs=x0+shear*sc*q*q,row=ty*s.w;
+    const xa=Math.max(0,Math.floor(xs)),xb=Math.min(W-1,Math.ceil(xs+sw)-1);
+    for(let x=xa;x<=xb;x++){const tx=Math.floor((x+.5-xs)*inv);if(tx<0||tx>=s.w)continue;const j=(row+tx)*4,a=s.d[j+3];if(!a)continue;
+      let r=s.d[j]*col[0]+col[3],g=s.d[j+1]*col[1]+col[4],b=s.d[j+2]*col[2]+col[5];
+      if(fk>0){r=lerp(r,fogT[0],fk);g=lerp(g,fogT[1],fk);b=lerp(b,fogT[2],fk)}
+      const i=(y*W+x)*4;if(a>250){D[i]=r;D[i+1]=g;D[i+2]=b}else{const al=a/255;D[i]+=(r-D[i])*al;D[i+1]+=(g-D[i+1])*al;D[i+2]+=(b-D[i+2])*al}}}
+}
+function drawSprites(g,w){
+  const E=ENV,C=CAM,list=[],hw=W/2/FL+.05;
+  const push=(x,z,s,tex,base,kind,p,bend)=>{const dx=x-C.x,dz=z-C.z,dp=dx*C.sy+dz*C.cy;if(dp<1.1||dp>420)return;const lt=dx*C.cy-dz*C.sy;if(Math.abs(lt)-s.w*tex/2>dp*hw)return;list.push({dp,lt,x,z,s,tex,base,kind,p,bend})};
+  for(const t of TREES){const a=SPR[t.type];push(t.x,t.z,a[t.v%a.length],TT[t.type]*t.s,a[0].h,0,t.p,t.bend)}
+  for(const t of TUFTS){const dx=t.x-C.x,dz=t.z-C.z;if(dx*dx+dz*dz>16)push(t.x,t.z,SPR.tuft[t.v],.065*t.s,9,1,t.p,0)}
+  let left=g.stones,ring=0;while(left>0){const rr=g.baseR+ring*.34,cap=Math.floor(TAU*rr/.24),n=Math.min(cap,left);
+    for(let k=0;k<n;k++){const th=g.ang+ring*.37+k/n*TAU;push(Math.cos(th)*rr,Math.sin(th)*rr,SPR.stone[(k+ring)&1],.09,2.4,2,0,0)}left-=n;ring++}
+  if(E.fest){let n=Math.max(1,Math.floor(g.y+.02)),ring=0;while(n>0){const rr=g.ringR+.5+ring*.3,cap=Math.floor(TAU*rr/.2),m=Math.min(cap,n);
+    for(let k=0;k<m;k++){const th=k/m*TAU+ring*.2+.1;push(Math.cos(th)*rr,Math.sin(th)*rr,CANDLE,.05,1,4,k*1.7+ring,0)}n-=m;ring++}}
+  push(0,0,FS,TEX,FH,3,0,0);
+  list.sort((a,b)=>b.dp-a.dp);
+  const R2=g.Rm*g.Rm;
+  for(const o of list){
+    const fk=Math.max(E.fog*(1-Math.exp(-o.dp/28)),sstep(60,600,o.dp)*.6),fogT=E.fog>.05?E.fogC:E.hor;
+    if(o.kind===3){blit(o,[1,1,1,0,0,0],fogT,fk*.6,0);continue}
+    const L=Math.max(0,g.light*R2/(R2+o.x*o.x+o.z*o.z)-.02)*(o.kind===2?1.1:1);
+    if(o.kind===4){drawCandle(o,E,L);continue}
+    const shear=o.kind===0?C.lean*(w*1.6+o.bend)+Math.sin(T*1.3+o.p)*.5*w:o.kind===1?C.lean*w*2.2+Math.sin(T*2.4+o.p)*.6*(.3+w):0;
+    blit(o,[E.amb[0],E.amb[1],E.amb[2],255*L,135*L,55*L],fogT,fk,shear);
+  }
+}
+const CANDLE={w:1,h:2};
+function drawCandle(o,E,L){const sc=FL/o.dp,gy=CAM.hY+FL*CAM.h/o.dp,x=W/2+FL*o.lt/o.dp,ww=Math.max(1,Math.round(.05*sc)),wh=Math.max(1,Math.round(.06*sc)),fh=Math.max(1,Math.round(.05*sc));
+  const wr=235*E.amb[0]+255*L,wg=225*E.amb[1]+135*L,wb=205*E.amb[2]+55*L;for(let a=0;a<ww;a++)for(let b=0;b<wh;b++)put(x-ww/2+a,gy-wh+b,wr,wg,wb);
+  const fl=.7+.3*Math.sin(T*9+o.p)+.15*Math.sin(T*23+o.p*3),c=ramp(.72+.25*fl);for(let a=0;a<ww;a++)for(let b=0;b<fh;b++)put(x-ww/2+a,gy-wh-fh+b,c[0],c[1],c[2],Math.min(1,.65+.35*fl))}
+// birthday fireworks, launched from boats out on the water
+const FWC=[[255,214,90],[255,90,70],[120,255,140],[120,170,255],[255,255,255],[255,130,220]],XMC=[[255,60,60],[80,230,110],[255,214,90],[255,255,255]],fw=[];let fwNext=.5;
+function updFireworks(dt){
+  if(ENV.fest){fwNext-=dt;if(fwNext<=0){const night=ENV.el<.04;fwNext=ENV.finale?.2+Math.random()*.6:night?1.2+Math.random()*3:7+Math.random()*10;
+    const X=(Math.random()-.5)*110,Z=shore(X)+30+Math.random()*55;const pal=ENV.fest==='xmas'?XMC:FWC;fw.push({x:X,y:0,z:Z,vx:(Math.random()-.5)*2,vy:19+Math.random()*6,vz:0,l:0,L:.85+Math.random()*.35,rk:1,c:pal[Math.random()*pal.length|0],pal})}}
+  for(let i=fw.length;i--;){const p=fw[i];p.l+=dt;
+    if(p.rk){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=4*dt;if(p.l>=p.L){fw.splice(i,1);burst(p)}continue}
+    if(p.l>p.L){fw.splice(i,1);continue}p.vy-=4.5*dt;const dr=1-dt*.6;p.vx*=dr;p.vy*=dr;p.vz*=dr;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}
+  if(fw.length>1800)fw.splice(0,fw.length-1800);
+}
+function burst(p){const n=80+Math.random()*60|0,sp=16+Math.random()*9,c2=Math.random()<.4?p.pal[Math.random()*p.pal.length|0]:p.c,tw=Math.random()<.4;
+  for(let k=0;k<n;k++){const u=Math.random()*2-1,a=Math.random()*TAU,s=Math.sqrt(1-u*u),v=sp*(.9+Math.random()*.2);fw.push({x:p.x,y:p.y,z:p.z,vx:s*Math.cos(a)*v,vy:u*v,vz:s*Math.sin(a)*v,l:0,L:1.4+Math.random()*1.2,rk:0,c:k&1?c2:p.c,tw})}
+  boom(Math.hypot(p.x-CAM.x,p.y-CAM.h,p.z-CAM.z))}
+function drawFireworks(){const C=CAM,pr=(x,y,z)=>{const dx=x-C.x,dz=z-C.z,dp=dx*C.sy+dz*C.cy;return dp<2?null:[W/2+FL*(dx*C.cy-dz*C.sy)/dp,C.hY+FL*(C.h-y)/dp,dp]};
+  for(const p of fw){const h=pr(p.x,p.y,p.z);if(!h)continue;const tl=p.rk?.25:.07,t=pr(p.x-p.vx*tl,p.y-p.vy*tl,p.z-p.vz*tl)||h;
+    const q=p.rk?0:p.l/p.L;if(p.tw&&q>.5&&Math.random()<.45)continue;const a=1-q*q,c=p.rk?[255,214,150]:p.c,n=Math.max(1,Math.ceil(Math.hypot(h[0]-t[0],h[1]-t[1])));
+    for(let k=0;k<=n;k++){const f=k/n;put(lerp(t[0],h[0],f),lerp(t[1],h[1],f),c[0],c[1],c[2],a*(.25+.75*f))}
+    if(FL*.25/h[2]>1.5){put(h[0]+1,h[1],c[0],c[1],c[2],a);put(h[0],h[1]+1,c[0],c[1],c[2],a)}}}
+function drawSparks(){const C=CAM;for(const s of sparks){const dx=s.x-C.x,dz=s.z-C.z,dp=dx*C.sy+dz*C.cy;if(dp<.5)continue;
+  const X=W/2+FL*(dx*C.cy-dz*C.sy)/dp,Y=C.hY+FL*(C.h-s.y)/dp,q=s.l/s.L,c=ramp(1-q*.75),sz=Math.max(1,Math.round(FL*.025/dp));
+  for(let a=0;a<sz;a++)for(let b=0;b<sz;b++)put(X+a,Y+b,c[0],c[1],c[2],1-q*q)}}
+const drops=[];
+function precip(dt,w){
+  const E=ENV,n=Math.round((E.rain*1.6+E.snow*1.1)*W);while(drops.length<n)drops.push({x:Math.random()*W,y:Math.random()*H,v:.5+Math.random()*.5});if(drops.length>n)drops.length=n;
+  if(!n)return;const ln=CAM.lean*(.3+w),rc=mulc([205,210,222],E.amb).map(v=>Math.max(v,70)),sc=E.snowCol.map(v=>Math.max(v,90)),rain=E.rain>=E.snow;
+  for(const d of drops){
+    if(rain){d.y+=dt*H*(1.3+d.v);d.x+=dt*ln*H*.4;for(let k=0;k<3;k++)put(d.x-ln*k*.4,d.y-k,rc[0],rc[1],rc[2],.4)}
+    else{d.y+=dt*H*(.07+.06*d.v);d.x+=dt*(ln*25+Math.sin(T*1.5+d.v*9)*8);put(d.x,d.y,sc[0],sc[1],sc[2],.9);if(d.v>.85)put(d.x+1,d.y,sc[0],sc[1],sc[2],.9)}
+    if(d.y>H){d.y-=H;d.x=Math.random()*W}if(d.x<0)d.x+=W;else if(d.x>W)d.x-=W}
+}
+function present(){
+  const thr=.5+.3*ENV.ambL;let i=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++,i+=4){const bq=bay(x,y)*10,r=Math.floor((D[i]+bq)/10)*10,g=Math.floor((D[i+1]+bq)/10)*10,b=Math.floor((D[i+2]+bq)/10)*10;
+    D[i]=r;D[i+1]=g;D[i+2]=b;const k=sstep(thr,thr+.35,(r*.3+g*.55+b*.15)/255)*1.2;G[i]=r*k;G[i+1]=g*k;G[i+2]=b*k;G[i+3]=255}
+  cx.putImageData(img,0,0);gx.putImageData(gimg,0,0);
+}
+
+// ---------- sound: generated breeze, surf, rain and crackle ----------
+let ac,master,bG,bF,aG,sG,sF,rG,wbuf,soundOn=false,audT=0;
+function initAudio(){
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  const sr=ac.sampleRate,len=sr*6,brown=ac.createBuffer(1,len,sr);wbuf=ac.createBuffer(1,len,sr);
+  const bd=brown.getChannelData(0),wd=wbuf.getChannelData(0);let l=0;for(let i=0;i<len;i++){const r=Math.random()*2-1;wd[i]=r;l=(l+.02*r)/1.02;bd[i]=l*3.5}
+  const loop=buf=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=true;s.start(0,Math.random()*5);return s};
+  const filt=(type,fq,q=.7)=>{const n=ac.createBiquadFilter();n.type=type;n.frequency.value=fq;n.Q.value=q;return n},gain=v=>{const n=ac.createGain();n.gain.value=v;return n};
+  master=gain(0);master.connect(ac.destination);
+  bF=filt('bandpass',500,.7);bG=gain(.3);loop(brown).connect(bF).connect(bG).connect(master);
+  aG=gain(.01);loop(wbuf).connect(filt('bandpass',2400,1.2)).connect(aG).connect(master);
+  sF=filt('lowpass',600);sG=gain(0);loop(brown).connect(sF).connect(sG).connect(master);
+  rG=gain(0);loop(wbuf).connect(filt('highpass',900)).connect(filt('lowpass',6500)).connect(rG).connect(master);
+}
+function crackle(v,t0){const t=t0||ac.currentTime,d=.006+Math.random()*.03,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=wbuf;f.type='highpass';f.frequency.value=1200+Math.random()*2500;g.gain.setValueAtTime(v*(.04+Math.random()*.22),t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f).connect(g).connect(master);s.start(t,Math.random()*5,d+.01)}
+function boom(dist){if(!soundOn||!ac)return;const t=ac.currentTime+dist/343,v=Math.min(1,45/dist),s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+  s.buffer=wbuf;f.type='lowpass';f.frequency.value=500;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.7*v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+1.3);
+  s.connect(f).connect(g).connect(master);s.start(t,Math.random()*4,1.4);for(let k=0;k<9;k++)crackle(.5*v,t+.25+Math.random()*1.1)}
+function audio(g,w,dt){
+  if(!soundOn||!ac)return;if(Math.random()<(1+g.sparks*.35)*dt)crackle(.25+.75*g.k);
+  audT+=dt;if(audT<.07)return;audT=0;
+  const t=ac.currentTime,ph=wph(0),k=Math.floor(ph),s=ph-k,hN=Math.min(1.4,waveH(k,0)),v=(s<.06?s/.06:Math.exp(-(s-.06)*3.2))*hN,mf=ENV.snow>.3?.6:1;
+  bG.gain.setTargetAtTime(.1+.55*w*w,t,.25);bF.frequency.setTargetAtTime((300+700*w)*mf,t,.3);aG.gain.setTargetAtTime(.004+.035*Math.max(0,w-.5),t,.3);
+  sG.gain.setTargetAtTime((.04+.3*v)*(1-ENV.fog*.4),t,.12);sF.frequency.setTargetAtTime(300+1500*v,t,.15);rG.gain.setTargetAtTime(.2*ENV.rain,t,.5);
+}
+
+// ---------- the window, tabs, taskbar ----------
+const win=$('win'),yr=$('yr'),cap=$('cap'),sl=$('year'),pb=$('play'),snd=$('snd'),tb=$('taskbtn');
+let sel=CUR,live=true,playing=false,playT=0,disp=0,last=performance.now(),fireAcc=0,lastUi=-1,lastEnv=-9,minimized=false;
+$('mail').innerHTML=[['vladislav.strestian','gmail.com'],['vladislavstrestian','pm.me']].map(([a,b])=>a+'@'+b).map(e=>`<a href="mailto:${e}">${e}</a>`).join(' or ');
+$('radios').innerHTML=[{id:'auto',n:'Slow tour (loops)'},...VIEWS].map(v=>`<label class="opt"><input type="radio" name="view" value="${v.id}"${v.id==='auto'?' checked':''}><span>${v.n}</span></label>`).join('');
+document.querySelectorAll('input[name=view]').forEach(r=>r.addEventListener('change',()=>{viewSel=r.value}));
+sl.max=CUR;$('endLbl').textContent=CUR;$('ticks').style.backgroundSize=`calc(100% / ${Math.max(1,(CUR-BIRTH)/5)} - .001px) 100%`;
+function placeTarget(){const sh=STG.clientHeight;if(innerWidth>=900){TX=.64;TY=.72}else if(!minimized){TX=.5;TY=clamp((sh-win.offsetHeight-6-26)/sh,.4,.8)}else{TX=.5;TY=.72}}
+const setPast=()=>STG.classList.toggle('past',!live),playLbl=()=>pb.textContent=playing?'Pause':'Watch it grow';
+const doPlay=()=>{playing=!playing;if(playing){playT=0;disp=0;live=false}else{sel=+sl.value;live=sel>=CUR}setPast();playLbl()};
+const doNow=()=>{playing=false;live=true;sel=CUR;sl.value=CUR;setPast();playLbl()};
+sl.addEventListener('input',()=>{playing=false;sel=+sl.value;live=sel>=CUR;setPast();playLbl()});
+pb.addEventListener('click',doPlay);$('now').addEventListener('click',doNow);
+for(const id of['tod','sea','wx'])$(id).addEventListener('change',()=>{updEnv();lastUi=-1});
+let soundWanted=true;
+function updSnd(){snd.checked=soundWanted;$('sndhint').hidden=soundOn||!soundWanted;$('spk').classList.toggle('off',!soundOn)}
+async function setSound(on){try{if(on&&!ac)initAudio();if(ac){if(on)await ac.resume();soundOn=on&&ac.state==='running';master.gain.setTargetAtTime(soundOn?.8:0,ac.currentTime,soundOn?.6:.2)}}catch(e){soundOn=false}updSnd()}
+const want=on=>{soundWanted=on;setSound(on)};
+snd.addEventListener('change',()=>want(snd.checked));$('spk').addEventListener('click',()=>want(!soundOn));
+// browsers only allow sound after the visitor's first click or key press
+const GEV=['pointerdown','pointerup','keydown','touchend','click'],gest=async()=>{if(soundWanted&&!soundOn)await setSound(true);if(soundOn||!soundWanted)GEV.forEach(ev=>removeEventListener(ev,gest,true))};
+GEV.forEach(ev=>addEventListener(ev,gest,true));
+// tabs
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selTab(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.dataset.t).hidden=!on});placeTarget()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>selTab(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];selTab(n);n.focus()}})});
+// minimise, close, taskbar
+function setMin(m){minimized=m;win.style.display=m?'none':'';tb.setAttribute('aria-pressed',!m);placeTarget()}
+$('bmin').addEventListener('click',()=>setMin(true));tb.addEventListener('click',()=>setMin(!minimized));
+STG.addEventListener('click',()=>{closeMenu();setMin(!minimized)});
+function dialog(title,html){$('dtitle').textContent=title;$('dmsg').innerHTML=html;$('dlg').hidden=false;$('dok').focus()}
+$('dok').addEventListener('click',()=>{$('dlg').hidden=true});
+$('bclose').addEventListener('click',()=>dialog('Bonfire','<p><b>This fire cannot be put out.</b></p><p>It will keep burning, even when nobody is watching. You can minimise the window instead.</p>'));
+$('bmax').addEventListener('click',()=>{});
+// start menu
+const sm=$('smenu'),st=$('start');
+function closeMenu(){sm.hidden=true;st.setAttribute('aria-expanded','false');st.removeAttribute('aria-pressed')}
+st.addEventListener('click',e=>{e.stopPropagation();const open=sm.hidden;sm.hidden=!open;st.setAttribute('aria-expanded',open);if(open){st.setAttribute('aria-pressed','true');sm.querySelector('.mi').focus()}else closeMenu()});
+document.addEventListener('click',e=>{if(!sm.hidden&&!sm.contains(e.target)&&e.target!==st)closeMenu()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();$('dlg').hidden=true}});
+sm.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;closeMenu();const a=b.dataset.act;
+  if(a==='play'){if(minimized)setMin(false);if(!playing)doPlay()}else if(a==='now')doNow();else if(a==='sound')want(!soundOn);
+  else if(a==='tour'){viewSel='auto';document.querySelector('input[name=view][value=auto]').checked=true}
+  else if(a==='about'){if(minimized)setMin(false);selTab($('t4'))}
+  else if(a==='shut')dialog('Shut down','<p><b>This fire cannot be shut down.</b></p><p>It was made to keep burning without anyone looking after it.</p>')});
+// drag the window by its title bar
+{let dr=null;const tbar=$('tbar');
+ tbar.addEventListener('pointerdown',e=>{if(innerWidth<900||e.target.closest('button'))return;const r=win.getBoundingClientRect();dr={dx:e.clientX-r.left,dy:e.clientY-r.top};tbar.setPointerCapture(e.pointerId)});
+ tbar.addEventListener('pointermove',e=>{if(!dr)return;win.style.left=clamp(e.clientX-dr.dx,0,innerWidth-win.offsetWidth)+'px';win.style.top=clamp(e.clientY-dr.dy,0,innerHeight-32-win.offsetHeight)+'px';win.style.bottom='auto'});
+ tbar.addEventListener('pointerup',()=>{dr=null})}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth<900){win.style.left='';win.style.top='';win.style.bottom=''}layout()},150)});
+
+function ui(g){
+  if(T-lastUi<.25)return;lastUi=T;placeTarget();
+  yr.textContent=live?CUR:BIRTH+Math.floor(disp+1e-6);
+  let s;if(live){const n=nowYears(),a=Math.floor(n),d=Math.floor((n-a)*365.2425);s=ENV.fest==='bday'?`Today is Vlad's birthday. The fire turns ${a}, with a candle for every year.`:ENV.fest==='xmas'?`Merry Christmas. The fire has been burning for ${a} years and ${d} days.`:ENV.fest==='nye'?(ENV.newYear?`Happy New Year! The fire has been burning for ${a} years and ${d} days.`:`New Year's Eve. Fireworks until midnight, and then some.`):`Burning for ${a} years and ${d} days, with ${g.stones} stones around it.`}
+  else if(disp<.5)s='The first spark.';else{const a=Math.floor(disp);s=`${a} ${a===1?'year':'years'} burning, ${g.logs} logs, ${g.stones} stones.`}
+  if(cap.textContent!==s)cap.textContent=s;
+  if($('cond').textContent!==ENV.label)$('cond').textContent=ENV.label;
+  const vl=(viewSel==='auto'?'Tour: ':'')+VIEWS[curGoal].n;if($('vlab').textContent!==vl)$('vlab').textContent=vl;
+  const ck=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if($('clock').textContent!==ck)$('clock').textContent=ck;
+}
+function frame(now){
+  if(now-last<31){requestAnimationFrame(frame);return}
+  const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+  if(T-lastEnv>1){lastEnv=T;updEnv()}
+  if(playing){playT+=dt;const p=Math.min(1,playT/14);disp=p*nowYears();const yv=BIRTH+Math.floor(disp);if(+sl.value!==yv)sl.value=yv;
+    if(p>=1){playing=false;live=true;sel=CUR;sl.value=CUR;setPast();playLbl()}}
+  else{const tg=live?nowYears():sel-BIRTH;disp+=(tg-disp)*Math.min(1,dt*2.2)}
+  const w=clamp(ENV.wind+.3*wn1(T*.09)+.12*wn2(T*.37)-.05,0,1),g=growth(disp);
+  SEA_E=.75+.5*ENV.wind+.15*w;
+  updCam(dt,g);
+  fireAcc+=dt;while(fireAcc>1/30){stepFire(g,w);fireAcc-=1/30}
+  buildFire(g);updSparks(g,w,dt);
+  updFireworks(dt);paint(g,w);drawSprites(g,w);drawSparks();drawFireworks();precip(dt,w);present();
+  audio(g,w,dt);ui(g);
+  requestAnimationFrame(frame);
+}
+{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${c.toDataURL()})`}
+function start(d){
+  d=d||{};for(const k of['tod','sea','wx'])if(d[k]&&[...$(k).options].some(o=>o.value===d[k]))$(k).value=d[k];
+  if(d.view&&(d.view==='auto'||VIEWS.some(v=>v.id===d.view))){viewSel=d.view;document.querySelector(`input[name=view][value=${d.view}]`).checked=true}
+  if(typeof d.sel==='number'){sel=d.sel;live=!!d.live;sl.value=sel;setPast()}else sl.value=CUR;
+  if(d.tab)selTab($(d.tab)||tabs[0]);if(d.min)setMin(true);
+  layout();updEnv();last=performance.now();requestAnimationFrame(frame);
+}
+window.claude?.hot?.snapshot?.(()=>({sel,live,view:viewSel,tod:$('tod').value,sea:$('sea').value,wx:$('wx').value,tab:tabs.find(t=>t.getAttribute('aria-selected')==='true')?.id,min:minimized}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+updSnd();
+}
+</script>
+</body>
+</html>
